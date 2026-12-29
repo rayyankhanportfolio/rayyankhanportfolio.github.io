@@ -243,7 +243,7 @@ window.SITE = {
       id: "longhorn-lights-tonight",
       title: "See you at Longhorn Lights",
       line: "Same-day promotion for a campus event",
-      thumb: "assets/work/longhorn-lights-tonight.webp", alt: "Five student ambassadors under the words See you tonight at Longhorn Lights",
+      thumb: "assets/work/longhorn-lights-tonight.webp", alt: "Large light-up letters decorated in burnt orange outside a UT Austin building at night",
       categories: ["Events & fan engagement", "Social campaigns"],
       video: { type: "instagram", id: "Df2PWkFDhls" },
       about: "A same-day reel to bring students out to Longhorn Lights, published on UT Austin's main Instagram account.",
