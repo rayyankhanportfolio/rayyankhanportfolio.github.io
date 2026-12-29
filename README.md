@@ -18,6 +18,6 @@ Open the `assets` folder, click **Add file**, then **Upload files**. To replace 
 
 Open the file, click **History**, and open the last good version. Copy its contents back into the file.
 
-## Unfinished items
+## Add an interview
 
-Set `showPlaceholders` to `true` in `content.js` to see the tiles for videos and interviews that still need details.
+Put the clip (`.mp4`, under 25 MB) and a still image in `assets/media`, and a white version of the station's logo in `assets/logos`. Then copy a block in the `media` list in `content.js`. It appears in the "As featured on" strip too.

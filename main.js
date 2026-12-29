@@ -10,15 +10,8 @@
   var list = function (a, f) { return (a || []).map(f).join(""); };
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Drawings used where there is no photo ---------- */
-  var ART = {
-    pitch: '<svg viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="800" fill="#1737a8"/><path d="M0 0h200v800H0zM400 0h200v800H400zM800 0h200v800H800z" fill="#1d41c0"/><g fill="none" stroke="#fff" stroke-width="7"><path d="M500-10v820"/><circle cx="500" cy="330" r="190"/><path d="M-10 90h190v480H-10M1010 90H820v480h190M180 240a120 120 0 010 180M820 240a120 120 0 000 180"/></g><circle cx="500" cy="330" r="12" fill="#fff"/><path d="M560 430C660 520 730 470 800 330" fill="none" stroke="#ff7a33" stroke-width="10" stroke-dasharray="22 18"/><circle cx="560" cy="430" r="24" fill="#ff7a33"/></svg>',
-    court: '<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1200" height="800" fill="#1737a8"/><g fill="none" stroke="#fff" stroke-width="7"><path d="M130-10v330a470 470 0 00940 0V-10"/><path d="M440-10v390h320V-10"/><circle cx="600" cy="380" r="120"/><path d="M540 78h120M500 78a100 100 0 00200 0"/></g><circle cx="600" cy="104" r="24" fill="none" stroke="#ff7a33" stroke-width="9"/><g fill="#ff7a33"><circle cx="208" cy="520" r="20"/><circle cx="330" cy="660" r="20"/><circle cx="600" cy="735" r="20"/><circle cx="872" cy="662" r="20"/><circle cx="996" cy="512" r="20"/><circle cx="560" cy="170" r="20"/><circle cx="655" cy="196" r="20"/><circle cx="524" cy="232" r="20"/></g><g fill="none" stroke="#9db0f2" stroke-width="8" stroke-linecap="round"><path d="M258 420l28 28m0-28l-28 28M800 470l28 28m0-28l-28 28M470 560l28 28m0-28l-28 28M690 590l28 28m0-28l-28 28"/></g></svg>',
-    chart: '<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1200" height="800" fill="#e9edfb"/><g fill="#0c1b4d"><path d="M90 640l22-110h140l-22 110zM310 640l44-220h140l-44 220z"/></g><path d="M530 640l72-360h140l-72 360z" fill="#1737a8"/><path d="M750 640l104-520h140L890 640z" fill="#ff7a33"/><path d="M0 646h1200" stroke="#0c1b4d" stroke-width="10"/></svg>',
-    press: '<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1200" height="800" fill="#e9edfb"/><g transform="rotate(-7 600 400)"><path d="M190 90h430v680H190z" fill="#fff"/><path d="M230 130h350v220H230z" fill="#1737a8"/><path d="M230 385h350v30H230zM230 432h230v30H230z" fill="#0c1b4d"/><path d="M230 500h350v12H230zM230 532h350v12H230zM230 564h350v12H230zM230 596h260v12H230z" fill="#9db0f2"/><path d="M660 30h430v680H660z" fill="#fff"/><path d="M700 70h350v220H700z" fill="#ff7a33"/><path d="M700 325h350v30H700zM700 372h270v30H700z" fill="#0c1b4d"/><path d="M700 440h350v12H700zM700 472h350v12H700zM700 504h350v12H700zM700 536h200v12H700z" fill="#9db0f2"/></g></svg>'
-  };
   var picture = function (o, lazy) {
-    return o.thumb || o.photo ? '<img src="' + esc(o.thumb || o.photo) + '" alt="' + esc(o.alt) + '"' + (o.pos ? ' style="object-position:' + esc(o.pos) + '"' : "") + (lazy ? ' loading="lazy" decoding="async"' : "") + ">" : ART[o.art] || ART.pitch;
+    return '<img src="' + esc(o.thumb || o.photo) + '" alt="' + esc(o.alt) + '"' + (o.pos ? ' style="object-position:' + esc(o.pos) + '"' : "") + (lazy ? ' loading="lazy" decoding="async"' : "") + ">";
   };
 
   /* ---------- Experience ---------- */
@@ -37,7 +30,7 @@
 
   $("jobs").innerHTML = list(S.experience, function (j) {
     return '<article class="job" id="' + slug(j.short) + '"><figure class="shot">' + picture(j, true) +
-      '<figcaption class="plate">' + (j.logo ? '<img src="' + esc(j.logo) + '" alt="' + esc(j.org) + ' logo">' : "<b>" + esc(j.short) + "</b>") + "<span>" + esc(j.dates) + "</span></figcaption></figure><div><h3>" + esc(j.org) + '</h3><p class="meta"><b>' + esc(j.role) + "</b><br>" + esc(j.where) + "</p>" +
+      '<figcaption class="plate">' + "<b>" + esc(j.short) + "</b><span>" + esc(j.dates) + "</span></figcaption></figure><div>" + (j.logo ? '<img class="logo" src="' + esc(j.logo) + '" alt="' + esc(j.short) + ' logo" loading="lazy">' : "") + "<h3>" + esc(j.org) + '</h3><p class="meta"><b>' + esc(j.role) + "</b><br>" + esc(j.where) + "</p>" +
       (j.figure ? '<p class="fig"><b>' + esc(j.figure) + "</b><span>" + esc(j.figureNote) + "</span></p>" : "") +
       '<p class="sum">' + esc(j.summary) + "</p><ul>" + list(j.points, function (p) { return "<li>" + esc(p) + "</li>"; }) + "</ul>" +
       '<div class="rel">' + list(j.projects, function (id) {
@@ -64,14 +57,32 @@
     if (document.startViewTransition && !calm) document.startViewTransition(drawGrid); else drawGrid();
   });
   drawGrid();
-  if (S.showPlaceholders && S.waiting.length) $("waiting").innerHTML = '<div class="waiting"><h3>More videos on the way</h3><p>These files need a title, a description and public sharing before they can play here.</p><ul>' + list(S.waiting, function (w) { return "<li><b>" + esc(w.label) + "</b><span>Video to be added</span></li>"; }) + "</ul></div>";
 
   /* ---------- Media ---------- */
-  $("press").innerHTML = list(S.media.filter(function (m) { return !m.placeholder || S.showPlaceholders; }), function (m) {
-    var name = m.logo ? '<img src="' + esc(m.logo) + '" alt="' + esc(m.outlet) + '">' : esc(m.outlet);
-    var text = '<div><p class="outlet">' + name + (m.date ? ", " + esc(m.date) : "") + "</p><h3>" + esc(m.title) + "</h3><p>" + esc(m.about) + "</p>" + (m.url ? '<a class="btn" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.linkLabel) + "</a>" : "") + "</div>";
-    if (m.placeholder) return '<article class="tv empty"><div class="shot">' + esc(m.outlet) + "</div>" + text + "</article>";
-    return '<article class="tv"><a class="shot" href="' + esc(m.url) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="' + esc(m.image) + '" alt="' + esc(m.alt) + '" loading="lazy"><i class="play"></i></a>' + text + "</article>";
+  $("featured").innerHTML = list(S.media, function (m) {
+    return '<li><a href="#clip-' + esc(m.id) + '" data-clip="' + esc(m.id) + '" aria-label="Play my ' + esc(m.outlet) + ' interview"><img src="' + esc(m.logo) + '" alt=""><span>Watch the interview</span></a></li>';
+  });
+  $("press").innerHTML = list(S.media, function (m) {
+    return '<article class="clip" id="clip-' + esc(m.id) + '"><div class="screen"><video playsinline preload="none" poster="' + esc(m.poster) + '" aria-label="' + esc(m.outlet) + ' interview"><source src="' + esc(m.video) + '" type="video/mp4">' +
+      (m.captions ? '<track kind="captions" srclang="en" label="English" src="' + esc(m.captions) + '">' : "") +
+      '</video><button type="button" class="start" data-clip="' + esc(m.id) + '" aria-label="Play my ' + esc(m.outlet) + ' interview, ' + esc(m.length) + '"><i class="play"></i></button></div>' +
+      '<div class="chyron"><img src="' + esc(m.logo) + '" alt="' + esc(m.outlet) + '"><span>' + esc(m.date) + "</span></div><h3>" + esc(m.title) + "</h3>" +
+      (m.quote ? "<blockquote>\u201c" + esc(m.quote) + "\u201d</blockquote>" : "") + "<p>" + esc(m.about) + '</p><a class="more" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.linkLabel) + "</a></article>";
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-clip]"); if (!b) return;
+    var c = $("clip-" + b.dataset.clip), v = c.querySelector("video");
+    e.preventDefault();
+    if (b.tagName === "A") c.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+    v.controls = true; v.focus({ preventScroll: true });
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  });
+  document.querySelectorAll(".clip video").forEach(function (v) {
+    v.addEventListener("play", function () {
+      v.closest(".clip").classList.add("on"); v.controls = true;
+      document.querySelectorAll(".clip video").forEach(function (o) { if (o !== v) o.pause(); });
+    });
+    v.addEventListener("ended", function () { v.controls = false; v.load(); v.closest(".clip").classList.remove("on"); });
   });
 
   /* ---------- Photos, honors, contact ---------- */

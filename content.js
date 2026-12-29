@@ -23,18 +23,14 @@ window.SITE = {
     ]
   },
 
-  /* false hides every "to be added" tile. Change to true to see them. */
-  showPlaceholders: false,
-
   /* ---------- Professional experience ----------
-     logo: put a logo file in assets/logos and write its path,
-     for example "assets/logos/fc-dallas.svg". Leave "" to show
-     the organization's name instead.
+     logo: a file in assets/logos. Leave "" to show no logo.
      start / end are used by the timeline: "YYYY-MM".
      Use end: "" for a job you still have. */
   experience: [
     {
-      org: "FC Dallas", short: "FC Dallas", logo: "", art: "pitch",
+      org: "FC Dallas", short: "FC Dallas", logo: "assets/logos/fc-dallas.svg", 
+      photo: "assets/photos/toyota-stadium.webp", alt: "FC Dallas playing at Toyota Stadium in Frisco under a clear sky",
       role: "Media Analytics Intern", where: "Major League Soccer, Frisco, Texas",
       dates: "January to August 2026", start: "2026-01", end: "2026-08",
       summary: "Eight months inside an MLS club while Dallas-Fort Worth got ready for the 2026 FIFA World Cup.",
@@ -46,7 +42,7 @@ window.SITE = {
       projects: []
     },
     {
-      org: "Texas One Fund", short: "Texas One Fund", logo: "",
+      org: "Texas One Fund", short: "Texas One Fund", logo: "assets/logos/texas-one.webp",
       photo: "assets/photos/dkr-fireworks.webp", alt: "Fireworks and burnt orange smoke over a packed Texas football stadium before a game",
       role: "Event Management Intern", where: "Texas Athletics NIL membership program, Austin, Texas",
       dates: "August 2026 to present", start: "2026-08", end: "",
@@ -59,7 +55,7 @@ window.SITE = {
       projects: []
     },
     {
-      org: "The University of Texas at Austin", short: "UT Austin", logo: "",
+      org: "The University of Texas at Austin", short: "UT Austin", logo: "assets/logos/ut-austin.svg",
       photo: "assets/work/speedway-takes.webp", alt: "Rayyan holding a small microphone while filming Speedway Takes with a fellow student",
       role: "Texas Social Media Ambassador", where: "Austin, Texas",
       dates: "September 2026 to present", start: "2026-09", end: "",
@@ -73,7 +69,7 @@ window.SITE = {
       projects: ["speedway-takes", "ut-wrapped", "day-in-my-life"]
     },
     {
-      org: "Business of Sports Student Organization", short: "BOSSO", logo: "",
+      org: "Business of Sports Student Organization", short: "BOSSO", logo: "assets/logos/bosso.webp",
       photo: "assets/photos/chris-del-conte-interview.webp", alt: "Rayyan holding a basketball and a microphone beside Texas Athletics Director Chris Del Conte",
       role: "Media Strategy & Analytics Analyst", where: "UT Austin",
       dates: "September 2026 to present", start: "2026-09", end: "",
@@ -86,7 +82,7 @@ window.SITE = {
       projects: ["business-of-sports-summit"]
     },
     {
-      org: "DECA Inc.", short: "DECA", logo: "",
+      org: "DECA Inc.", short: "DECA", logo: "assets/logos/deca.svg",
       photo: "assets/photos/deca-stage.webp", alt: "Rayyan and a teammate on stage with a first-place DECA award",
       role: "International Content Creator & Media Ambassador", where: "Reston, Virginia",
       dates: "August 2025 to May 2026", start: "2025-08", end: "2026-05",
@@ -100,13 +96,15 @@ window.SITE = {
       projects: ["deca-content", "deca-apparel", "deca-direct"]
     },
     {
-      org: "National Invest Program", short: "National Invest", logo: "", art: "chart",
+      org: "National Invest Program", short: "National Invest", logo: "assets/logos/invest.webp",
+      photo: "assets/photos/invest-challenge.webp", alt: "Rayyan and three teammates on stage holding Real World Ready Challenge awards",
       role: "Marketing Strategy Consultant", where: "Corporate challenge projects",
       dates: "March to May 2026", start: "2026-03", end: "2026-05",
       summary: "Two strategy proposals for reaching Gen Z, and a place in the program's Hall of Fame.",
       points: [
         "Built a five-channel plan and three-phase rollout for a Gen Z insurance career platform concept.",
-        "Turned LIMRA and TIAA consumer research into a proposed six-week campaign with a budget and KPI targets."
+        "Turned LIMRA and TIAA consumer research into a proposed six-week campaign with a budget and KPI targets.",
+        "Placed second internationally with my team in the 2026 Real World Ready Challenge."
       ],
       projects: ["gen-z-strategy"]
     }
@@ -146,7 +144,7 @@ window.SITE = {
       id: "mavericks-strategy", wide: true,
       title: "Dallas Mavericks franchise strategy",
       line: "Second place internationally, presenting solo",
-      art: "court", alt: "",
+      thumb: "assets/work/mavericks-arena.webp", alt: "A full American Airlines Center during a Dallas Mavericks game",
       categories: ["Analytics & consulting", "Sports marketing"],
       video: { type: "youtube", id: "kRDjvj-JhHk" },
       about: "A solo entry in the 2025 DECA and Knowledge Matters Digital Presentation Skills Challenge. I ran a simulated franchise, then compared those decisions with how the Dallas Mavericks operate as a business.",
@@ -194,7 +192,7 @@ window.SITE = {
       id: "deca-content", wide: true,
       title: "A year of content for DECA",
       line: "3.8 million views across Instagram and TikTok",
-      thumb: "assets/photos/deca-stadium.webp", alt: "DECA branding lighting up the video board of a football stadium in Atlanta",
+      thumb: "assets/work/deca-content.webp", pos: "50% 25%", alt: "Rayyan and teammates waving to the crowd on the DECA stage",
       categories: ["Content creation", "Social campaigns", "Video production", "Events & fan engagement"],
       video: { type: "instagram", id: "DXjuVg0EU8f" },
       about: "Short-form video for DECA's international membership, from everyday campaigns to its largest conference. The reel here follows the trip to the 2026 International Career Development Conference in Atlanta.",
@@ -221,11 +219,11 @@ window.SITE = {
       id: "gen-z-strategy", wide: true,
       title: "Reaching Gen Z with a plan and a budget",
       line: "Audience strategy for the National Invest Program",
-      art: "chart", alt: "",
+      thumb: "assets/work/invest-team.webp", pos: "50% 10%", alt: "Rayyan and three teammates holding their Real World Ready Challenge awards",
       categories: ["Analytics & consulting"],
       about: "Two corporate challenge projects. One set out how an insurance career platform concept could win a Gen Z audience. The other turned consumer research from LIMRA and TIAA into a financial literacy campaign.",
       did: ["Built a five-channel strategy with a three-phase rollout", "Set a proposed $115,000 budget with targets of 10,000+ downloads and 30%+ user retention", "Planned a six-week campaign with its own budget and KPIs"],
-      results: ["Inducted into the National Invest Program Hall of Fame"],
+      results: ["Second place internationally with my team, Real World Ready Challenge, 2026", "Inducted into the National Invest Program Hall of Fame"],
       note: "The budget, download and retention figures are proposals and targets, not results."
     },
     {
@@ -276,7 +274,7 @@ window.SITE = {
       id: "deca-direct", wide: true,
       title: "Two bylines in DECA Direct",
       line: "On exhibit halls and chapter branding",
-      art: "press", alt: "",
+      thumb: "assets/work/deca-direct.webp", pos: "50% 30%", alt: "Rayyan and a friend outside the stadium in Atlanta during DECA's international conference",
       categories: ["Content creation"],
       about: "Two articles for DECA's member publication. One is a guide to getting real value out of a conference exhibit hall. The other explains how consistent branding helped my high school chapter grow.",
       did: ["Wrote both articles"],
@@ -288,48 +286,44 @@ window.SITE = {
     }
   ],
 
-  /* ---------- Google Drive videos waiting for details ----------
-     When a file is shared as "Anyone with the link", move it into
-     the work list above with video: { type: "drive", id: "..." }
-     and delete it here. */
-  waiting: [
-    { label: "Drive video 1", id: "1DHbJz07dG9Zih3VIPlm-YJWWmrJqXtkN" },
-    { label: "Drive video 2", id: "1rj13jZlbyZDIfUX4enPg8LtfXD3bWGBg" },
-    { label: "Drive video 3", id: "1tTa128rnSvr0dcjWohv3ldoErrKMYCpu" },
-    { label: "Drive video 4", id: "1bOMOtHD_O8hx_P29DvDeqUA8UmJ21w88" },
-    { label: "Drive video 5", id: "1Zk6fGuxTGQp8xIJ_1BwITiLVsuDjj4El" },
-    { label: "Drive video 6", id: "1wNmXfb_HU5tAyy6Qr1M-KOzTXBs9GoYd" }
-  ],
-
   /* ---------- In the media ----------
-     placeholder: true shows a "clip to be added" tile. */
+     These also fill the "As featured on" strip under the top photo.
+     logo must be white or light, because it sits on navy.
+     To add one: put the clip (.mp4) and a still in assets/media,
+     then copy a block. quote and captions can be left as "". */
   media: [
     {
-      outlet: "FOX 5 Atlanta", logo: "", date: "April 28, 2026",
-      title: "Future business leaders in Atlanta for DECA conference",
-      about: "A live segment on what a conference of this size means for its host city. I spoke about the economic impact on Atlanta.",
-      image: "assets/photos/fox5-atlanta.webp", alt: "Rayyan on FOX 5 News Live above the headline Future business leaders bring big economic impact to Atlanta",
-      url: "https://www.fox5atlanta.com/video/fmc-as6gwzos3jvhsrp4", linkLabel: "Watch at FOX 5 Atlanta"
+      id: "abc7", outlet: "ABC7 New York", logo: "assets/logos/abc7-new-york.webp", date: "June 10, 2026",
+      title: "Speaking up for Knicks fans before Game 4 of the NBA Finals",
+      about: "Interviewed outside Madison Square Garden for ABC7's report on the canceled Knicks watch party. I made the case that the Finals were more than a fun time for the city.",
+      quote: "An economic boom as well.",
+      video: "assets/media/abc7-new-york.mp4", poster: "assets/media/abc7-new-york.webp", captions: "assets/media/abc7-new-york.vtt", length: "13 seconds",
+      url: "https://abc7ny.com/post/new-york-knicks-nba-finals-game-4-street-closures-madison-square-garden-security-watch-parties-more/19270482/", linkLabel: "Read ABC7's coverage of the story"
     },
     {
-      outlet: "ABC New York", logo: "", date: "", placeholder: true,
-      title: "Interview clip to be added",
-      about: "Add the segment title, air date, a still and the link to the original coverage.",
-      image: "", alt: "", url: "", linkLabel: ""
+      id: "fox5", outlet: "FOX 5 Atlanta", logo: "assets/logos/fox5-atlanta.svg", date: "April 28, 2026",
+      title: "Future business leaders bring big economic impact to Atlanta",
+      about: "Live from DECA's international conference as it brought more than 25,000 students and educators downtown. I spoke about competing, and what you take away from it.",
+      quote: "Have fun and learn from the experience.",
+      video: "assets/media/fox5-atlanta.mp4", poster: "assets/media/fox5-atlanta.webp", captions: "assets/media/fox5-atlanta.vtt", length: "16 seconds",
+      url: "https://www.fox5atlanta.com/video/fmc-as6gwzos3jvhsrp4", linkLabel: "Watch the station's segment"
     }
   ],
 
   /* ---------- Beyond the Game photos ----------
-     shape: "wide", "tall" or "square" */
+     shape: "wide", "tall" or "square"
+     The wall fills evenly with 3 tall, 3 wide and 4 square photos. */
   photos: [
-    { src: "assets/photos/cotton-bowl.webp", shape: "tall", caption: "Texas-Oklahoma at the Cotton Bowl, October 2026", alt: "Orange smoke rising over the field as a stadium crowd cheers" },
+    { src: "assets/photos/nba-att.webp", shape: "tall", pos: "50% 30%", caption: "On stage at an NBA and AT&T event, New York, June 2025", alt: "Rayyan in a Dallas jersey posing with another man in front of an NBA and AT&T backdrop" },
     { src: "assets/photos/courtside.webp", shape: "wide", caption: "Pregame, a few rows behind the broadcast table", alt: "Rayyan and two friends in Texas shirts beside a basketball court as a broadcast crew sets up" },
-    { src: "assets/photos/elliott-hill-interview.webp", shape: "square", pos: "50% 12%", caption: "Interviewing Elliott Hill, President and CEO of Nike", alt: "Rayyan holding a microphone for Elliott Hill in a hallway" },
-    { src: "assets/photos/knicks-brooklyn.webp", shape: "tall", pos: "30% 40%", caption: "New York, the summer the Knicks won it all", alt: "Rayyan from behind, wrapped in a Knicks flag, looking at the Manhattan skyline" },
-    { src: "assets/photos/knicks-parade.webp", shape: "wide", caption: "The Knicks championship parade, June 2026", alt: "Fans in Knicks gear lining a street as a marching band passes" },
-    { src: "assets/photos/deca-stadium.webp", shape: "square", caption: "DECA's international conference takes over a stadium in Atlanta", alt: "DECA branding on the ring-shaped video board of a football stadium" },
+    { src: "assets/photos/summit-guest.webp", shape: "tall", pos: "50% 20%", caption: "Between sessions at the Business of Sports Summit, October 2026", alt: "Rayyan in a suit standing beside a taller man in a navy shirt in a UT Austin hallway" },
     { src: "assets/photos/summit-bevo.webp", shape: "square", caption: "Summit day, with a longhorn", alt: "Rayyan in a suit making the Hook 'em sign in front of a longhorn steer" },
-    { src: "assets/photos/deca-stage.webp", shape: "square", pos: "42% 50%", caption: "First place on the DECA international stage", alt: "Rayyan and a teammate with an award on stage" }
+    { src: "assets/photos/deca-awards-stadium.webp", shape: "square", pos: "50% 45%", caption: "Awards night in Atlanta", alt: "Rayyan in a cowboy hat holding awards in the stands of an Atlanta stadium" },
+    { src: "assets/photos/knicks-parade.webp", shape: "wide", caption: "The Knicks championship parade, June 2026", alt: "Fans in Knicks gear lining a street as a marching band passes" },
+    { src: "assets/photos/knicks-brooklyn.webp", shape: "tall", pos: "30% 40%", caption: "New York, the summer the Knicks won it all", alt: "Rayyan from behind, wrapped in a Knicks flag, looking at the Manhattan skyline" },
+    { src: "assets/photos/knicks-title-night.webp", shape: "square", pos: "50% 78%", caption: "The night the Knicks won the title", alt: "Rayyan and a friend in Knicks gear with an NBA champions screen behind them" },
+    { src: "assets/photos/mavericks-court.webp", shape: "wide", pos: "50% 32%", caption: "On the Mavericks' court, March 2026", alt: "Rayyan and five friends in blue Dallas shirts on the court at American Airlines Center" },
+    { src: "assets/photos/deca-stadium.webp", shape: "square", caption: "DECA's international conference takes over a stadium in Atlanta", alt: "DECA branding on the ring-shaped video board of a football stadium" }
   ],
 
   /* ---------- Honors ---------- */
